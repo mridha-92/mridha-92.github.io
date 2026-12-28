@@ -50,3 +50,8 @@ exclude:
   - requirements.txt
   - LICENSE
   - node_modules/
+
+# Attack Map section
+defaults:
+  - scope:
+      path: "attack-map"
