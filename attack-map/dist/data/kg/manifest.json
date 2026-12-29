@@ -1,0 +1,534 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "mode": "github-static-json",
+    "generated_at": "2026-12-27T02:24:53.471Z",
+    "data_versions": {
+      "mitre-attack-enterprise": "v20.2",
+      "mitre-attack-mobile": "v20.2",
+      "mitre-attack-ics": "v20.2",
+      "attack-mitre-org": "v20.2",
+      "cisa-kev": "2026.12.23",
+      "capec-stix": "2.1",
+      "ctid-attack_to_cve": "master"
+    },
+    "note": "Compact sharded public knowledge graph combining ATT&CK v20.2, CISA KEV, FIRST EPSS, CWE, CAPEC, CTID attack_to_cve, and curated case studies. Indicators remain schema-ready only."
+  },
+  "relationship_types": [
+    {
+      "type": "in_tactic",
+      "label": "In Tactic",
+      "description": "Technique or sub-technique belongs to a tactic phase.",
+      "allowed_source_types": [
+        "technique",
+        "sub_technique"
+      ],
+      "allowed_target_types": [
+        "tactic"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "subtechnique_of",
+      "label": "Sub-technique Of",
+      "description": "Sub-technique specializes a parent ATT&CK technique.",
+      "allowed_source_types": [
+        "sub_technique"
+      ],
+      "allowed_target_types": [
+        "technique"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "uses",
+      "label": "Uses",
+      "description": "Threat group, campaign, malware, or tool uses a technique, sub-technique, or software.",
+      "allowed_source_types": [
+        "group",
+        "campaign",
+        "malware",
+        "tool"
+      ],
+      "allowed_target_types": [
+        "technique",
+        "sub_technique",
+        "malware",
+        "tool"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "mitigates",
+      "label": "Mitigates",
+      "description": "Defensive mitigation reduces risk of a technique or sub-technique.",
+      "allowed_source_types": [
+        "mitigation"
+      ],
+      "allowed_target_types": [
+        "technique",
+        "sub_technique"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "detects",
+      "label": "Detects",
+      "description": "Detection strategy observes behaviors linked to a technique or sub-technique.",
+      "allowed_source_types": [
+        "detection_strategy"
+      ],
+      "allowed_target_types": [
+        "technique",
+        "sub_technique"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "attributed_to",
+      "label": "Attributed To",
+      "description": "Campaign is attributed to a threat group by cited reporting.",
+      "allowed_source_types": [
+        "campaign"
+      ],
+      "allowed_target_types": [
+        "group"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "replaced_by",
+      "label": "Replaced By",
+      "description": "Revoked or deprecated entity points to its active replacement.",
+      "allowed_source_types": [
+        "tactic",
+        "technique",
+        "sub_technique",
+        "mitigation",
+        "detection_strategy",
+        "group",
+        "campaign",
+        "malware",
+        "tool",
+        "cve",
+        "cwe",
+        "capec",
+        "vendor",
+        "product",
+        "advisory",
+        "report",
+        "case_study",
+        "indicator"
+      ],
+      "allowed_target_types": [
+        "tactic",
+        "technique",
+        "sub_technique",
+        "mitigation",
+        "detection_strategy",
+        "group",
+        "campaign",
+        "malware",
+        "tool",
+        "cve",
+        "cwe",
+        "capec",
+        "vendor",
+        "product",
+        "advisory",
+        "report",
+        "case_study",
+        "indicator"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "exploits",
+      "label": "Exploits / Enables",
+      "description": "Direct cited link between a CVE and an adversary technique, or direct reporting of an actor/campaign/malware exploiting a CVE. Never inferred from shared techniques alone.",
+      "allowed_source_types": [
+        "cve",
+        "group",
+        "campaign",
+        "malware",
+        "tool"
+      ],
+      "allowed_target_types": [
+        "cve",
+        "technique",
+        "sub_technique"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "has_weakness",
+      "label": "Has Weakness",
+      "description": "Vulnerability maps to an underlying CWE weakness.",
+      "allowed_source_types": [
+        "cve"
+      ],
+      "allowed_target_types": [
+        "cwe"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "maps_to_pattern",
+      "label": "Maps To Pattern",
+      "description": "CWE maps to a CAPEC attack pattern, or CAPEC maps to an ATT&CK technique.",
+      "allowed_source_types": [
+        "cwe",
+        "capec"
+      ],
+      "allowed_target_types": [
+        "capec",
+        "technique",
+        "sub_technique"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "affects_vendor",
+      "label": "Affects Vendor",
+      "description": "Vulnerability impacts software/hardware from a vendor.",
+      "allowed_source_types": [
+        "cve"
+      ],
+      "allowed_target_types": [
+        "vendor"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "affects_product",
+      "label": "Affects Product",
+      "description": "Vulnerability impacts a specific product.",
+      "allowed_source_types": [
+        "cve"
+      ],
+      "allowed_target_types": [
+        "product"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "belongs_to_vendor",
+      "label": "Belongs To Vendor",
+      "description": "Product is produced or maintained by a vendor.",
+      "allowed_source_types": [
+        "product"
+      ],
+      "allowed_target_types": [
+        "vendor"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "documents",
+      "label": "Documents",
+      "description": "Advisory, report, or case study cites any entity (including future indicators).",
+      "allowed_source_types": [
+        "advisory",
+        "report",
+        "case_study"
+      ],
+      "allowed_target_types": [
+        "tactic",
+        "technique",
+        "sub_technique",
+        "mitigation",
+        "detection_strategy",
+        "group",
+        "campaign",
+        "malware",
+        "tool",
+        "cve",
+        "cwe",
+        "capec",
+        "vendor",
+        "product",
+        "advisory",
+        "report",
+        "case_study",
+        "indicator"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    },
+    {
+      "type": "indicates",
+      "label": "Indicates",
+      "description": "Schema-ready edge type for future indicator ingestion.",
+      "allowed_source_types": [
+        "indicator"
+      ],
+      "allowed_target_types": [
+        "group",
+        "campaign",
+        "malware",
+        "tool",
+        "technique",
+        "sub_technique",
+        "cve"
+      ],
+      "directed": true,
+      "allow_shared_technique_inference": false
+    }
+  ],
+  "raw_snapshots": [
+    {
+      "source_id": "mitre-attack-enterprise",
+      "source_name": "MITRE ATT&CK ENTERPRISE STIX 2.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.2.json",
+      "format": "stix-2.1-json",
+      "license": "Apache-2.0 (mitre-attack/attack-stix-data)",
+      "version": "v20.2",
+      "sha256": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
+      "byte_length": 55674127,
+      "retrieved_at": "2026-12-27T01:54:14.203Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "mitre-attack-mobile",
+      "source_name": "MITRE ATT&CK MOBILE STIX 2.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-20.2.json",
+      "format": "stix-2.1-json",
+      "license": "Apache-2.0 (mitre-attack/attack-stix-data)",
+      "version": "v20.2",
+      "sha256": "1b080278cec6e4bbff99dd033df55aac3103bbcda1cb3ffe34277178c9c73288",
+      "byte_length": 6144331,
+      "retrieved_at": "2026-12-27T01:54:14.203Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "mitre-attack-ics",
+      "source_name": "MITRE ATT&CK ICS STIX 2.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack-20.2.json",
+      "format": "stix-2.1-json",
+      "license": "Apache-2.0 (mitre-attack/attack-stix-data)",
+      "version": "v20.2",
+      "sha256": "df02e5c9dc2f0396e99d0db2328154f35e63ebb61f4b95d5accd34a51196c6ef",
+      "byte_length": 5293527,
+      "retrieved_at": "2026-12-27T01:54:14.203Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "cisa-kev",
+      "source_name": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "format": "json",
+      "license": "Public Domain (U.S. Government / CISA)",
+      "version": "2026.12.23",
+      "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
+      "byte_length": 2012516,
+      "retrieved_at": "2026-12-27T02:04:23.710Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "mitre-capec-stix",
+      "source_name": "MITRE CAPEC STIX 2.1",
+      "url": "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json",
+      "format": "stix-2.1-json",
+      "license": "MITRE CAPEC Terms of Use (mitre/cti)",
+      "version": "2.1",
+      "sha256": "ee6244f48259c1963d0507535e1843d67ba08fe58b4dfe351c1b74f9e376fa69",
+      "byte_length": 4480297,
+      "retrieved_at": "2026-12-27T02:04:23.710Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "ctid-attack-to-cve",
+      "source_name": "MITRE CTID attack_to_cve Mappings",
+      "url": "https://raw.githubusercontent.com/center-for-threat-informed-defense/attack_to_cve/master/Att%26ckToCveMappings.csv",
+      "format": "csv",
+      "license": "Apache-2.0 (center-for-threat-informed-defense/attack_to_cve)",
+      "version": "master",
+      "sha256": "f4c4cc0f26fd42ec630d98c573e13e0c8d6bcbf52d6ea20ae27cef319c403d7b",
+      "byte_length": 33964,
+      "retrieved_at": "2026-12-27T02:04:23.710Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "first-epss",
+      "source_name": "FIRST EPSS API v1",
+      "url": "https://api.first.org/data/v1/epss",
+      "format": "json-api",
+      "license": "Open Public API (FIRST.org)",
+      "version": "2026-12-26",
+      "sha256": "d4b8dc1f319604820aee979ba646c4b126bb27f938bdc3d94f01e543fb3f05dc",
+      "byte_length": 175136,
+      "retrieved_at": "2026-12-27T02:04:23.710Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "mitre-cwe-api",
+      "source_name": "MITRE CWE REST API v1",
+      "url": "https://cwe-api.mitre.org/api/v1/cwe/weakness",
+      "format": "json-api",
+      "license": "MITRE CWE Terms of Use",
+      "version": "v1",
+      "sha256": "700c65732817410c818f11dfd8411373458e299132f75e966b1574c0bfd4f859",
+      "byte_length": 3661303,
+      "retrieved_at": "2026-12-27T02:04:23.710Z",
+      "status": "ok"
+    },
+    {
+      "source_id": "mitre-cve-list-v5",
+      "source_name": "MITRE CVE List (cveawg API v5.1)",
+      "url": "https://cveawg.mitre.org/api/cve",
+      "format": "cve-record-5.1-json",
+      "license": "MITRE CVE Terms of Use",
+      "version": "5.1",
+      "sha256": "0f647756e1df56446520cead94d0adf262e1921755cfa4b34842180fdb8b86bc",
+      "byte_length": 24,
+      "retrieved_at": "2026-12-27T02:04:23.710Z",
+      "status": "ok"
+    }
+  ],
+  "counts": {
+    "entities": 7740,
+    "aliases": 946,
+    "relationships": 33914,
+    "evidence": 33947,
+    "metric_history": 7508,
+    "by_type": {
+      "campaign": 64,
+      "detection_strategy": 939,
+      "group": 198,
+      "malware": 885,
+      "mitigation": 335,
+      "tactic": 41,
+      "technique": 614,
+      "sub_technique": 570,
+      "tool": 98,
+      "product": 775,
+      "vendor": 312,
+      "case_study": 3,
+      "capec": 615,
+      "cwe": 424,
+      "cve": 1867
+    },
+    "by_relationship_type": {
+      "uses": 21002,
+      "in_tactic": 1454,
+      "mitigates": 2068,
+      "subtechnique_of": 554,
+      "detects": 935,
+      "replaced_by": 218,
+      "attributed_to": 27,
+      "has_weakness": 1834,
+      "belongs_to_vendor": 775,
+      "maps_to_pattern": 948,
+      "affects_product": 1867,
+      "affects_vendor": 1867,
+      "exploits": 354,
+      "documents": 11
+    },
+    "by_method": {
+      "official": 33936,
+      "analyst": 11,
+      "inferred": 0
+    }
+  },
+  "files": {
+    "search_index": "data/kg/search-index.json",
+    "compact_edges": "data/kg/edges-compact.json",
+    "detail_shards": {
+      "campaign": {
+        "path": "data/kg/details/campaign.json",
+        "entity_count": 64,
+        "bytes": 476475
+      },
+      "detection_strategy": {
+        "path": "data/kg/details/detection_strategy.json",
+        "entity_count": 939,
+        "bytes": 612336
+      },
+      "group": {
+        "path": "data/kg/details/group.json",
+        "entity_count": 198,
+        "bytes": 1473022
+      },
+      "malware": {
+        "path": "data/kg/details/malware.json",
+        "entity_count": 885,
+        "bytes": 3367128
+      },
+      "mitigation": {
+        "path": "data/kg/details/mitigation.json",
+        "entity_count": 335,
+        "bytes": 702133
+      },
+      "tactic": {
+        "path": "data/kg/details/tactic.json",
+        "entity_count": 41,
+        "bytes": 285041
+      },
+      "technique": {
+        "path": "data/kg/details/technique.json",
+        "entity_count": 614,
+        "bytes": 3007155
+      },
+      "sub_technique": {
+        "path": "data/kg/details/sub_technique.json",
+        "entity_count": 570,
+        "bytes": 3242471
+      },
+      "tool": {
+        "path": "data/kg/details/tool.json",
+        "entity_count": 98,
+        "bytes": 355795
+      },
+      "product": {
+        "path": "data/kg/details/product.json",
+        "entity_count": 775,
+        "bytes": 636114
+      },
+      "vendor": {
+        "path": "data/kg/details/vendor.json",
+        "entity_count": 312,
+        "bytes": 457249
+      },
+      "case_study": {
+        "path": "data/kg/details/case_study.json",
+        "entity_count": 3,
+        "bytes": 3768
+      },
+      "capec": {
+        "path": "data/kg/details/capec.json",
+        "entity_count": 615,
+        "bytes": 417343
+      },
+      "cwe": {
+        "path": "data/kg/details/cwe.json",
+        "entity_count": 424,
+        "bytes": 482858
+      },
+      "cve": {
+        "path": "data/kg/details/cve.json",
+        "entity_count": 1867,
+        "bytes": 3637014
+      }
+    }
+  },
+  "sizes": {
+    "raw_combined_bytes": 28426323,
+    "sharded_total_bytes": 23427054,
+    "search_index_bytes": 2668320,
+    "compact_edges_bytes": 1602832
+  },
+  "entity_shard_map_note": "Fetch search-index.json for grouped search/table view, edges-compact.json for named-path traversal & map highlights, and only the matching details/<type>.json shard when opening an entity drawer."
+}
